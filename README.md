@@ -48,6 +48,7 @@ it is **hard-disabled in production builds**.
 | `npm run db:generate` | Generate a Drizzle migration from the schema |
 | `npm run db:migrate` | Apply migrations (+ enable RLS in Postgres) |
 | `npm run db:seed` | Seed the demo library |
+| `npm run db:reset` | Recreate the local database from scratch |
 
 ## Environment variables
 

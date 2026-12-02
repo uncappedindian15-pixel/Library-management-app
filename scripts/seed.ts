@@ -201,6 +201,18 @@ async function main() {
         .returning();
 
       if (paid) {
+        // Most payments land on the due date; the most recent cycle is paid
+        // around today so the current-month dashboard is meaningful.
+        const isLatestCycle = index === spec.paidThrough - 1;
+        const paidAt = isLatestCycle
+          ? new Date(
+              today.getFullYear(),
+              today.getMonth(),
+              Math.max(1, today.getDate() - ((studentIndex * 3) % 9)),
+              10 + (studentIndex % 8),
+              (studentIndex * 7) % 60,
+            )
+          : parseDateOnly(period.dueDate);
         const [payment] = await db
           .insert(schema.payments)
           .values({
@@ -209,7 +221,7 @@ async function main() {
             dueId: due.id,
             amount: fee,
             method: index % 3 === 0 ? "upi" : "cash",
-            paidAt: parseDateOnly(period.dueDate),
+            paidAt,
             recordedBy: ownerId,
           })
           .returning();

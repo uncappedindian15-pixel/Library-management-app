@@ -12,7 +12,8 @@
     "db:seed": "tsx scripts/seed.ts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "db:reset": "rm -rf .data/pglite .data/test-pglite && npm run db:migrate && npm run db:seed"
   },
   "dependencies": {
     "@auth/drizzle-adapter": "^1.11.3",
