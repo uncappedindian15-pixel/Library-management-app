@@ -1,0 +1,119 @@
+# STUDY OS
+
+**The premium operating system for private study libraries.**
+Seats, students, memberships, fees and payments — managed beautifully from a phone.
+
+- **Product blueprint:** [`PRODUCT-BLUEPRINT.md`](./PRODUCT-BLUEPRINT.md) (approved requirements, architecture, data model, phased plan)
+- **Design:** Obsidian Ivory theme with dark mode, Manrope + Sora, Lucide icons, Framer Motion
+- **Delivery:** Mobile-first installable PWA
+
+---
+
+## Stack
+
+| Layer | Choice |
+|---|---|
+| Framework | Next.js 16 (App Router) + React 19 + TypeScript |
+| UI | Tailwind CSS v4, Radix primitives, Framer Motion, Lucide |
+| Database | PostgreSQL — Supabase in production, embedded PGlite locally |
+| ORM | Drizzle (typed SQL, generated migrations, RLS backstop) |
+| Auth | Auth.js v5, Google OAuth only (owner) |
+| Validation | Zod at every server-action boundary |
+| Jobs | Vercel Cron → `/api/cron/sweep-dues` (nightly, idempotent) |
+| Tests | Vitest — 14 invariant tests on a real embedded PostgreSQL |
+
+## Getting started (local)
+
+```bash
+npm install
+cp .env.example .env.local     # local defaults work out of the box
+npm run db:migrate             # create schema in .data/pglite
+npm run db:seed                # demo library with 20 students
+npm run dev                    # http://localhost:3000
+```
+
+With no `DATABASE_URL`, the app uses **PGlite** (a real PostgreSQL build) persisted
+under `.data/pglite`, so constraints and transactions behave exactly as production.
+With no Google credentials, `STUDYOS_DEMO_MODE=true` gives a demo owner session —
+it is **hard-disabled in production builds**.
+
+### Scripts
+
+| Command | Purpose |
+|---|---|
+| `npm run dev` | Start the app |
+| `npm run build` / `start` | Production build / serve |
+| `npm test` | Invariant test suite |
+| `npm run typecheck` | TypeScript, no emit |
+| `npm run db:generate` | Generate a Drizzle migration from the schema |
+| `npm run db:migrate` | Apply migrations (+ enable RLS in Postgres) |
+| `npm run db:seed` | Seed the demo library |
+
+## Environment variables
+
+See [`.env.example`](./.env.example). Production requires:
+
+- `DATABASE_URL` — Supabase Postgres connection string
+- `AUTH_SECRET`, `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET` — Google OAuth
+- `CRON_SECRET` — protects the scheduled sweep endpoint
+- `NEXT_PUBLIC_APP_URL` — canonical app URL
+
+`STUDYOS_DEMO_MODE` must be `false` (or unset) in production.
+
+## Architecture notes
+
+**Tenant isolation.** Every business row carries `library_id`. The data-access layer
+scopes every query to the signed-in owner's library, RLS policies deny direct
+Supabase Data API access as a backstop, and every server action authorizes through
+`requireLibrary()`.
+
+**Money.** Integer minor units (paise) only. Never floats.
+
+**Billing.** Anniversary billing — joining on the 12th means due on the 12th monthly.
+31st joiners clamp to month-end and return to the 31st. Dues are generated
+idempotently by a nightly cron plus a self-healing sweep on dashboard/fees reads.
+
+**Seat invariants (database-enforced):**
+
+1. Same-slot double booking is impossible (`seat_allocations_seat_slot_active_key`).
+2. Full Time excludes all half-time allocations on a seat (`seat_allocations_seat_fulltime_active_key`).
+3. One active membership per student; one due per membership per period; one payment per due.
+4. Duplicate active mobile per library is impossible (`students_active_mobile_key`).
+5. Inactivating a student frees the seat and stops future billing while preserving
+   earned receivables and financial history.
+
+**Payments.** Cash and UPI in the MVP, recorded atomically with the due update and
+notification. Owner-connected gateway (payment links + verified webhooks) is the
+first post-launch release.
+
+## Project structure
+
+```
+src/
+  app/
+    (app)/            Authenticated shell: dashboard, students, seats, fees,
+                      notifications, settings, more
+    onboarding/       First-run library setup wizard
+    login/            Google OAuth + local demo entry
+    api/              Auth.js handlers, signout, cron sweep
+    actions.ts        All server actions (Zod-validated, tenant-scoped)
+  components/         Design-system primitives + app shell + motion
+  db/                 Drizzle schema, client, types
+  lib/                Domain logic, billing engine, money, session, utils
+tests/                Invariant tests on embedded PostgreSQL
+drizzle/             Generated SQL migrations
+public/               PWA manifest icons, service worker
+```
+
+## Deployment
+
+1. Create a Supabase project; set `DATABASE_URL`.
+2. `npm run db:migrate` (applies schema and RLS policies).
+3. Configure Google OAuth credentials and `AUTH_SECRET`.
+4. Deploy to Vercel; `vercel.json` registers the nightly cron.
+5. Set `STUDYOS_DEMO_MODE=false`.
+
+## Roadmap
+
+See the blueprint. Next releases: payment gateway + PDF receipts → attendance →
+staff accounts & permissions → reports/CSV → multi-branch → automated reminders.
