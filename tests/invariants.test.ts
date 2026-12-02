@@ -296,3 +296,71 @@ describe("fees and payments", () => {
     ).rejects.toThrow(DomainError);
   });
 });
+
+describe("tenant isolation across two libraries", () => {
+  let otherLibraryId: string;
+  let otherOwnerId: string;
+  let otherStudentId: string;
+  let otherDueId: string;
+
+  beforeAll(async () => {
+    const [owner] = await db.insert(schema.users).values({ email: "second-owner@studyos.app" }).returning();
+    otherOwnerId = owner.id;
+    const [library] = await db.insert(schema.libraries).values({
+      ownerUserId: owner.id, name: "Unrelated Library", seatCount: 1,
+      fullTimeFee: 120000, htMorningFee: 70000, htAfternoonFee: 70000,
+      onboardingComplete: true,
+    }).returning();
+    otherLibraryId = library.id;
+    const [seat] = await db.insert(schema.seats).values({ libraryId: library.id, number: 1 }).returning();
+    const { admitStudent } = await import("@/lib/domain");
+    const result = await admitStudent({
+      libraryId: library.id, actorUserId: owner.id, fullName: "Private Student",
+      mobile: "9555555555", joiningDate: "2026-12-01", slot: "full_time",
+      seatId: seat.id, today: parseDateOnly("2026-12-01"),
+    });
+    otherStudentId = result.student.id;
+    otherDueId = result.due.id;
+  });
+
+  it("hides another library's student profile", async () => {
+    const { getStudentDetail } = await import("@/lib/domain");
+    await expect(getStudentDetail(libraryId, otherStudentId)).rejects.toMatchObject({ code: "STUDENT_NOT_FOUND" });
+    expect((await getStudentDetail(otherLibraryId, otherStudentId)).student.id).toBe(otherStudentId);
+  });
+
+  it("cannot inactivate another library's student", async () => {
+    const { setStudentInactive } = await import("@/lib/domain");
+    await expect(setStudentInactive({ libraryId, actorUserId: ownerId, studentId: otherStudentId })).rejects.toMatchObject({ code: "STUDENT_NOT_FOUND" });
+    const [student] = await db.select().from(schema.students).where(eq(schema.students.id, otherStudentId));
+    expect(student.status).toBe("active");
+  });
+
+  it("cannot pay another library's due or create side effects", async () => {
+    const { recordPayment } = await import("@/lib/domain");
+    const before = await db.select().from(schema.auditLogs);
+    await expect(recordPayment({ libraryId, actorUserId: ownerId, dueId: otherDueId, method: "cash" })).rejects.toMatchObject({ code: "DUE_NOT_FOUND" });
+    const payments = await db.select().from(schema.payments).where(eq(schema.payments.dueId, otherDueId));
+    expect(payments).toHaveLength(0);
+    const [due] = await db.select().from(schema.feeDues).where(eq(schema.feeDues.id, otherDueId));
+    expect(due.status).not.toBe("paid");
+    expect(await db.select().from(schema.auditLogs)).toHaveLength(before.length);
+  });
+
+  it("scopes student, due and seat lists to their library", async () => {
+    const { listStudentsWithDues, listDues, listSeatsWithState } = await import("@/lib/domain");
+    expect((await listStudentsWithDues(libraryId)).some((r) => r.id === otherStudentId)).toBe(false);
+    expect((await listDues(libraryId)).some((r) => r.due.id === otherDueId)).toBe(false);
+    expect(await listSeatsWithState(otherLibraryId)).toHaveLength(1);
+    expect((await listSeatsWithState(libraryId)).every((r) => r.libraryId === libraryId)).toBe(true);
+  });
+
+  it("rejects admission to another library's seat", async () => {
+    const { admitStudent } = await import("@/lib/domain");
+    await expect(admitStudent({
+      libraryId: otherLibraryId, actorUserId: otherOwnerId, fullName: "Wrong Seat",
+      mobile: "9666666666", joiningDate: "2026-12-01", slot: "full_time", seatId: seatIds[0],
+    })).rejects.toMatchObject({ code: "SEAT_NOT_FOUND" });
+    expect(await db.select().from(schema.students).where(eq(schema.students.mobile, "9666666666"))).toHaveLength(0);
+  });
+});

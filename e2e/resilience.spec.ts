@@ -29,3 +29,19 @@ test("cron sweep rejects requests without the bearer secret", async ({ request }
   const response = await request.get("/api/cron/sweep-dues");
   expect(response.status()).toBe(401);
 });
+
+test("reduced motion disables entrance translation", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/dashboard", { waitUntil: "networkidle", timeout: 60_000 });
+  const animatedContainers = page.locator('main [data-entrance-fade]');
+  const count = await animatedContainers.count();
+  expect(count).toBeGreaterThan(0);
+  for (let i = 0; i < count; i++) {
+    const styles = await animatedContainers.nth(i).evaluate((element) => {
+      const computed = getComputedStyle(element);
+      return { opacity: computed.opacity, transform: computed.transform };
+    });
+    expect(styles.opacity).toBe("1");
+    expect(["none", "matrix(1, 0, 0, 1, 0, 0)"]).toContain(styles.transform);
+  }
+});

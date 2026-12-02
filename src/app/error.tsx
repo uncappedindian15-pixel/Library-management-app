@@ -26,7 +26,8 @@ export default function GlobalError({
         Something went wrong
       </h1>
       <p className="mt-2 max-w-[38ch] text-[15px] leading-relaxed text-muted">
-        Your data is safe. We hit an unexpected error — try again, and if it
+        We hit an unexpected error. Check whether your last change was saved before
+        trying again. If the problem
         persists, refresh the app.
       </p>
       <Button onClick={reset} className="mt-7">

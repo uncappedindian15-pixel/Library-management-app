@@ -207,3 +207,11 @@ body {
     scroll-behavior: auto !important;
   }
 }
+
+/* Keep content visible before hydration when reduced motion is requested. */
+@media (prefers-reduced-motion: reduce) {
+  [data-entrance-fade] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

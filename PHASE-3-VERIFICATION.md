@@ -31,3 +31,17 @@ asserting universal accessibility conformance. The client error boundary has bee
 build-checked but its thrown-error recovery flow is not browser-tested. Production
 PostgreSQL/RLS, OAuth, deployed cron, PWA installation and real devices still need
 acceptance testing. No production authentication bypass was added.
+
+## Follow-up hardening
+
+- Unit suite now passes 35 tests, including 5 two-library isolation regressions,
+  8 Google identity checks and 8 production configuration checks.
+- Lint, typecheck and production build pass after these changes.
+- Re-ran the 13 axe and 4 existing resilience checks: 17/17 passed.
+- Added and passed a reduced-motion entrance regression separately. The full
+  workflow suite was not rerun during this follow-up; its prior result is 8/8.
+- Reduced-motion CSS keeps entrance content visible even before hydration.
+- Error copy no longer claims an unverified guarantee that data was saved.
+
+These tests exercise application-level scoping on embedded PostgreSQL; hosted
+PostgreSQL roles/RLS and production OAuth remain separate release gates.
