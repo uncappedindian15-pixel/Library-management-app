@@ -1,10 +1,10 @@
-/* STUDY OS service worker — conservative, money-safe caching.
+/* Library Manager service worker — conservative, money-safe caching.
  *
  * App shell and static assets: cache-first.
  * Navigations: network-first with a cached shell fallback.
  * Mutations and API calls: never cached, always network.
  */
-const VERSION = "studyos-v1";
+const VERSION = "library-manager-v2";
 const SHELL = ["/dashboard", "/login", "/manifest.webmanifest"];
 
 self.addEventListener("install", (event) => {

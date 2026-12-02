@@ -188,7 +188,7 @@ export default async function MorePage() {
 
       <p className="mt-8 flex items-center justify-center gap-1.5 text-center text-[11px] text-faint">
         <Sparkles className="h-3 w-3" />
-        STUDY OS · Crafted for library owners
+        Library Manager · Crafted for library owners
       </p>
     </div>
   );

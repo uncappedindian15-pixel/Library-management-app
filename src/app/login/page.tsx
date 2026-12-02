@@ -21,7 +21,7 @@ export default async function LoginPage() {
         <div className="flex items-center gap-3">
           <BrandMark className="h-10 w-10 rounded-2xl" />
           <span className="font-display text-[22px] font-bold tracking-tight">
-            STUDY <span className="text-accent">OS</span>
+            Library <span className="text-accent">Manager</span>
           </span>
         </div>
 
@@ -68,7 +68,7 @@ export default async function LoginPage() {
           <div className="mb-10 flex items-center gap-2.5 lg:hidden">
             <BrandMark />
             <span className="font-display text-[20px] font-bold tracking-tight">
-              STUDY <span className="text-accent">OS</span>
+              Library <span className="text-accent">Manager</span>
             </span>
           </div>
 

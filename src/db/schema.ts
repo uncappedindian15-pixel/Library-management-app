@@ -14,7 +14,7 @@ import {
 import { sql } from "drizzle-orm";
 
 /**
- * STUDY OS data model.
+ * Library Manager data model.
  *
  * Money is always integer minor units (paise). Dates that represent a
  * library's calendar day are `date`, never timestamps. Every business row

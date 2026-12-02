@@ -51,8 +51,8 @@ export function AppShell({
       <aside className="fixed inset-y-0 left-0 z-40 hidden w-[248px] flex-col border-r border-line bg-surface px-4 py-6 lg:flex">
         <Link href="/dashboard" className="mb-8 flex items-center gap-2.5 px-2">
           <BrandMark />
-          <span className="font-display text-[19px] font-bold tracking-tight">
-            STUDY <span className="text-accent">OS</span>
+          <span className="font-display text-[17px] font-bold tracking-tight">
+            Library <span className="text-accent">Manager</span>
           </span>
         </Link>
 
@@ -190,7 +190,7 @@ export function BrandMark({ className }: { className?: string }) {
       )}
     >
       <span className="font-display text-[15px] font-extrabold text-background dark:text-accent-ink">
-        S
+        L
       </span>
       <span className="absolute bottom-1 right-1 h-1.5 w-1.5 rounded-full bg-accent dark:bg-accent-ink" />
     </span>

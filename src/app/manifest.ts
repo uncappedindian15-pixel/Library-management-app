@@ -2,8 +2,8 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "STUDY OS — Study Library Manager",
-    short_name: "STUDY OS",
+    name: "Library Manager — Study Library Management",
+    short_name: "Library Manager",
     description:
       "Manage seats, students, memberships, fees and payments for your private study library.",
     start_url: "/dashboard",

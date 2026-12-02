@@ -1,4 +1,4 @@
-# STUDY OS
+# Library Manager
 
 **The premium operating system for private study libraries.**
 Seats, students, memberships, fees and payments — managed beautifully from a phone.

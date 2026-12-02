@@ -85,7 +85,7 @@ export function OnboardingWizard({ initial }: { initial?: Initial }) {
         <div className="flex items-center gap-2.5">
           <BrandMark />
           <span className="font-display text-[18px] font-bold tracking-tight">
-            STUDY <span className="text-accent">OS</span>
+            Library <span className="text-accent">Manager</span>
           </span>
         </div>
         <span className="text-[12px] font-medium text-muted">
@@ -123,7 +123,7 @@ export function OnboardingWizard({ initial }: { initial?: Initial }) {
               <div>
                 <p className="mb-2 flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.14em] text-accent">
                   <Sparkles className="h-4 w-4" />
-                  Welcome to STUDY OS
+                  Welcome to Library Manager
                 </p>
                 <h1 className="font-display text-[30px] font-bold leading-[1.15] tracking-tight text-balance sm:text-[36px]">
                   Let&apos;s set up your library.

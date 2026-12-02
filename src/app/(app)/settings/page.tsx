@@ -83,7 +83,7 @@ export default async function SettingsPage() {
             <div className="relative flex items-start justify-between gap-4">
               <div>
                 <p className="flex items-center gap-2 font-display text-[18px] font-bold">
-                  STUDY OS
+                  Library Manager
                   <Badge tone="accent">Single plan</Badge>
                 </p>
                 <p className="mt-1.5 text-[13px] text-muted">

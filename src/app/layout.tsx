@@ -19,11 +19,11 @@ const sora = Sora({
 });
 
 export const metadata: Metadata = {
-  title: { default: "STUDY OS — Run your study library", template: "%s · STUDY OS" },
+  title: { default: "Library Manager — Run your study library", template: "%s · Library Manager" },
   description:
     "The premium operating system for private study libraries. Seats, students, memberships, fees and payments — beautifully simple on mobile.",
-  applicationName: "STUDY OS",
-  appleWebApp: { capable: true, title: "STUDY OS", statusBarStyle: "default" },
+  applicationName: "Library Manager",
+  appleWebApp: { capable: true, title: "Library Manager", statusBarStyle: "default" },
   formatDetection: { telephone: false },
 };
 
