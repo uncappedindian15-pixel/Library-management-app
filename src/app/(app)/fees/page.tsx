@@ -3,10 +3,8 @@ import { format } from "date-fns";
 import {
   CheckCircle2,
   Clock,
-  IndianRupee,
   MessageCircle,
   ReceiptIndianRupee,
-  Search,
   Wallet,
 } from "lucide-react";
 import { requireLibrary } from "@/lib/session";
@@ -124,7 +122,11 @@ export default async function FeesPage({
 
       {/* Filters */}
       <MotionFade delay={0.05}>
-        <div className="no-scrollbar -mx-4 mb-5 flex gap-2 overflow-x-auto px-4 pb-1">
+        <div
+          className="no-scrollbar -mx-4 mb-5 flex gap-2 overflow-x-auto px-4 pb-1"
+          role="group"
+          aria-label="Fee status filters"
+        >
           {FILTERS.map((f) => {
             const active = filter === f.id;
             return (
@@ -183,7 +185,11 @@ export default async function FeesPage({
               <MotionFade key={due.id} delay={Math.min(index * 0.025, 0.25)}>
                 <Card className="p-4">
                   <div className="flex items-center gap-3">
-                    <Link href={`/students/${student.id}`} className="shrink-0">
+                    <Link
+                      href={`/students/${student.id}`}
+                      className="shrink-0"
+                      aria-label={`View ${student.fullName}`}
+                    >
                       <Avatar name={student.fullName} size={42} />
                     </Link>
                     <Link href={`/students/${student.id}`} className="min-w-0 flex-1">

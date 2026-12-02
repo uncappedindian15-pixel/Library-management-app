@@ -54,6 +54,8 @@ export default async function DashboardPage() {
     ? Math.max(
         0,
         Math.ceil(
+          // Server-rendered request-time trial calculation, not client render state.
+          // eslint-disable-next-line react-hooks/purity
           (new Date(library.trialEndsAt).getTime() - Date.now()) / 86_400_000,
         ),
       )

@@ -1,3 +1,4 @@
+import { mkdirSync } from "node:fs";
 import { PGlite } from "@electric-sql/pglite";
 import { drizzle as drizzlePglite } from "drizzle-orm/pglite";
 import { drizzle as drizzlePostgres } from "drizzle-orm/postgres-js";
@@ -23,7 +24,7 @@ async function main() {
         new PGlite(
           (() => {
             const dir = process.env.STUDYOS_PGLITE_DIR ?? ".data/pglite";
-            require("node:fs").mkdirSync(dir, { recursive: true });
+            mkdirSync(dir, { recursive: true });
             return dir;
           })(),
         ),

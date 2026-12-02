@@ -116,7 +116,12 @@ export default async function SeatsPage({
 
       {/* Legend */}
       <MotionFade delay={0.05}>
-        <div className="no-scrollbar -mx-4 mb-5 flex gap-3 overflow-x-auto px-4 pb-1">
+        <div
+          className="no-scrollbar -mx-4 mb-5 flex gap-3 overflow-x-auto px-4 pb-1"
+          role="group"
+          aria-label="Seat status legend"
+          tabIndex={0}
+        >
           {[
             { key: "free", label: `Free · ${counts.free}` },
             { key: "full_time", label: `Full Time · ${counts.full}` },
@@ -147,7 +152,6 @@ export default async function SeatsPage({
         <MotionFade delay={0.1}>
           <div className="grid grid-cols-4 gap-2.5 sm:grid-cols-6 md:grid-cols-8 lg:grid-cols-10">
             {filtered.map((seat, index) => {
-              const meta = STATE_META[seat.state];
               return (
                 <MotionFade key={seat.id} delay={Math.min(index * 0.012, 0.25)}>
                   <div
@@ -174,7 +178,7 @@ export default async function SeatsPage({
                       {seat.number}
                     </span>
                     {seat.occupants.length > 0 ? (
-                      <span className="mt-1 max-w-[90%] truncate text-[9px] font-semibold opacity-80">
+                      <span className="mt-1 max-w-[90%] truncate text-[9px] font-semibold">
                         {seat.state === "shared"
                           ? "M + A"
                           : seat.occupants[0].name.split(" ")[0]}

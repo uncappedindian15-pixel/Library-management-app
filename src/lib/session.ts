@@ -34,7 +34,8 @@ export async function requireSession(): Promise<SessionContext> {
     }
   }
 
-  // Local preview only. Never reachable on a production build.
+  // Local preview only. NEVER reachable on a production build — demo auth
+  // cannot bypass Google sign-in on a deployed instance.
   if (demoMode && process.env.NODE_ENV !== "production") {
     const [demoUser] = await db
       .select()

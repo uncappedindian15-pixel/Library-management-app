@@ -118,3 +118,34 @@ public/               PWA manifest icons, service worker
 
 See the blueprint. Next releases: payment gateway + PDF receipts → attendance →
 staff accounts & permissions → reports/CSV → multi-branch → automated reminders.
+
+## Browser and accessibility regression tests
+
+Install Chromium once with `npx playwright install chromium`. With no E2E server running:
+
+```bash
+npm run test:e2e:setup
+```
+
+Start `bash e2e/server.sh` in a separate terminal, then run `npm run test:e2e`.
+The server uses an isolated `.data/e2e-pglite` database and development-only demo auth.
+Stop it before rerunning setup or directly opening that database with scripts; PGlite
+must not be opened concurrently by separate processes. Normal preview data is untouched.
+Set `E2E_BASE_URL` to audit a separately managed test deployment instead.
+
+The 25 browser checks cover 8 core workflows, 13 axe checks (11 routes, plus dark
+mode dashboard and desktop student list), and 4 resilience/security checks. Axe
+checks enforce no serious/critical WCAG A/AA findings; they do not certify full
+WCAG conformance or replace keyboard/screen-reader testing. Reduced-motion mode
+keeps contrast checks deterministic during entrance animations.
+
+The cron endpoint fails closed: `CRON_SECRET` must be set, and requests must send
+`Authorization: Bearer <secret>`. Never expose that secret to client code.
+
+### Remaining production acceptance checks
+
+- Exercise Google OAuth with production callback URLs and real owner accounts.
+- Validate migrations, tenant isolation, backups and RLS on production PostgreSQL.
+- Verify cron scheduling with the deployed secret and billing timezone.
+- Manually review screen-reader flows, installability and real mobile browsers.
+- Cash/UPI remain manual recording methods; gateway and PDF receipts are post-launch.

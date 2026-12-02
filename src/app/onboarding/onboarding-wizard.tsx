@@ -13,7 +13,6 @@ import {
 } from "lucide-react";
 import { BrandMark } from "@/components/app-shell";
 import { Button, FieldError, Input, Label } from "@/components/ui/primitives";
-import { cn } from "@/lib/utils";
 import { saveOnboardingAction } from "@/app/actions";
 
 type Initial = {

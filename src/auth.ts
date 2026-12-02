@@ -2,7 +2,7 @@ import NextAuth from "next-auth";
 import Google from "next-auth/providers/google";
 import { eq } from "drizzle-orm";
 import { db } from "@/db/client";
-import { libraries, users } from "@/db/schema";
+import { users } from "@/db/schema";
 
 const googleConfigured =
   Boolean(process.env.AUTH_GOOGLE_ID) && Boolean(process.env.AUTH_GOOGLE_SECRET);

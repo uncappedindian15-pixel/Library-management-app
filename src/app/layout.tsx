@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Manrope, Sora } from "next/font/google";
 import { ThemeProvider, themeInitScript } from "@/components/theme-provider";
 import { ServiceWorkerRegistration } from "@/components/service-worker";
+import { SkipLink } from "@/components/skip-link";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -48,6 +49,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="min-h-full">
         <ThemeProvider>
+          <SkipLink />
           {children}
           <ServiceWorkerRegistration />
         </ThemeProvider>

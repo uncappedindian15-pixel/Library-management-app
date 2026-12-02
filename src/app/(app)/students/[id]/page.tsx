@@ -1,11 +1,9 @@
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
   Armchair,
   CalendarDays,
   CheckCircle2,
   Clock,
-  IndianRupee,
   MessageCircle,
   Phone,
   ReceiptIndianRupee,

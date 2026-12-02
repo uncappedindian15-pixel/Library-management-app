@@ -34,6 +34,8 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   React.useEffect(() => {
     const stored = (localStorage.getItem("studyos-theme") as Theme) || "system";
+  // Synchronize browser-only theme preferences after server hydration.
+  // eslint-disable-next-line react-hooks/set-state-in-effect
     setThemeState(stored);
     setResolved(applyTheme(stored));
 

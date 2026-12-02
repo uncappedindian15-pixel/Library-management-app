@@ -66,10 +66,6 @@ export function AdmissionForm({
   const available = seats.filter((s) => availableForSlot(s.state, slot));
   const selectedSeat = seats.find((s) => s.id === seatId) ?? null;
 
-  React.useEffect(() => {
-    if (seatId && !available.some((s) => s.id === seatId)) setSeatId(null);
-  }, [slot]); // eslint-disable-line react-hooks/exhaustive-deps
-
   function submit(event: React.FormEvent) {
     event.preventDefault();
     setError(null);
@@ -191,7 +187,7 @@ export function AdmissionForm({
               <button
                 key={id}
                 type="button"
-                onClick={() => setSlot(id)}
+                onClick={() => { setSlot(id); setSeatId(null); }}
                 className={cn(
                   "flex items-center gap-4 rounded-2xl border p-4 text-left transition-all active:scale-[0.99]",
                   active

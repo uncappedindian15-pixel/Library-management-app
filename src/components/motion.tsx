@@ -35,7 +35,6 @@ export function CountUp({
   React.useEffect(() => {
     if (!inView) return;
     if (reduce) {
-      setDisplay(value);
       return;
     }
     const controls = animate(0, value, {
@@ -48,7 +47,7 @@ export function CountUp({
 
   return (
     <span ref={ref} className={className}>
-      {formatValue(display, format)}
+      {formatValue(reduce ? value : display, format)}
     </span>
   );
 }

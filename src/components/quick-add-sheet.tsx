@@ -65,11 +65,6 @@ export function QuickAddSheet({
   );
 
   React.useEffect(() => {
-    // A seat selected for one slot may be invalid for another.
-    if (seatId && !availableSeats.some((s) => s.id === seatId)) setSeatId(null);
-  }, [availableSeats, seatId]);
-
-  React.useEffect(() => {
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     document.addEventListener("keydown", onKey);
     document.body.style.overflow = "hidden";
@@ -229,7 +224,7 @@ export function QuickAddSheet({
                         <button
                           key={s.id}
                           type="button"
-                          onClick={() => setSlot(s.id)}
+                          onClick={() => { setSlot(s.id); setSeatId(null); }}
                           className={cn(
                             "rounded-2xl border px-2 py-3 text-center transition-all active:scale-[0.97]",
                             active

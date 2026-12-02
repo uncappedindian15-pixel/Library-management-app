@@ -4,8 +4,7 @@ import { drizzle as drizzlePostgres } from "drizzle-orm/postgres-js";
 import { migrate as migratePglite } from "drizzle-orm/pglite/migrator";
 import { migrate as migratePostgres } from "drizzle-orm/postgres-js/migrator";
 import postgres from "postgres";
-import { readdirSync, readFileSync } from "node:fs";
-import { join } from "node:path";
+import { mkdirSync } from "node:fs";
 
 /**
  * Applies generated Drizzle migrations, then enables Row-Level Security on
@@ -48,7 +47,7 @@ async function main() {
     await client.end();
   } else {
     const dataDir = process.env.STUDYOS_PGLITE_DIR ?? ".data/pglite";
-    require("node:fs").mkdirSync(dataDir, { recursive: true });
+    mkdirSync(dataDir, { recursive: true });
     const client = new PGlite(dataDir);
     const db = drizzlePglite(client);
     await migratePglite(db, { migrationsFolder: "./drizzle" });

@@ -66,7 +66,11 @@ export default async function StudentsPage({
       </MotionFade>
 
       <MotionFade delay={0.05}>
-        <div className="no-scrollbar -mx-4 mb-5 flex gap-2 overflow-x-auto px-4 pb-1">
+        <div
+          className="no-scrollbar -mx-4 mb-5 flex gap-2 overflow-x-auto px-4 pb-1"
+          role="group"
+          aria-label="Student filters"
+        >
           {filters.map((f) => {
             const active = filter === f.id;
             return (
@@ -102,7 +106,11 @@ export default async function StudentsPage({
         <div className="space-y-2.5">
           {filtered.map((student, index) => (
             <MotionFade key={student.id} delay={Math.min(index * 0.03, 0.3)}>
-              <Link href={`/students/${student.id}`} className="block">
+              <Link
+                href={`/students/${student.id}`}
+                className="block"
+                aria-label={`${student.fullName} — view profile`}
+              >
                 <Card className="flex items-center gap-3.5 p-3.5 transition-all active:scale-[0.99] hover:border-accent/35 hover:shadow-md">
                   <Avatar name={student.fullName} size={46} />
                   <div className="min-w-0 flex-1">
