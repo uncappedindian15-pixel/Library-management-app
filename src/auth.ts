@@ -3,6 +3,7 @@ import Google from "next-auth/providers/google";
 import { eq } from "drizzle-orm";
 import { db } from "@/db/client";
 import { users } from "@/db/schema";
+import { canLinkGoogleSubject, verifiedGoogleIdentity } from "@/lib/google-identity";
 
 const googleConfigured =
   Boolean(process.env.AUTH_GOOGLE_ID) && Boolean(process.env.AUTH_GOOGLE_SECRET);
@@ -30,16 +31,24 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
     : [],
   callbacks: {
     async signIn({ user, account, profile }) {
-      if (account?.provider !== "google") return false;
-      const email = user.email?.toLowerCase();
-      if (!email) return false;
-
-      const googleSub = (profile?.sub as string | undefined) ?? account.providerAccountId;
+      const identity = verifiedGoogleIdentity({
+        provider: account?.provider,
+        email: user.email,
+        emailVerified: profile?.email_verified,
+        subject: profile?.sub,
+        providerAccountId: account?.providerAccountId,
+      });
+      if (!identity) return false;
+      const { email, googleSub } = identity;
       const existing = await db
         .select()
         .from(users)
         .where(eq(users.email, email))
         .limit(1);
+
+      if (existing[0] && !canLinkGoogleSubject(existing[0].googleSub, googleSub)) {
+        return false;
+      }
 
       if (existing.length === 0) {
         await db.insert(users).values({

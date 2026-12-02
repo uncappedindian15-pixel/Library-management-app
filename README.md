@@ -149,3 +149,11 @@ The cron endpoint fails closed: `CRON_SECRET` must be set, and requests must sen
 - Verify cron scheduling with the deployed secret and billing timezone.
 - Manually review screen-reader flows, installability and real mobile browsers.
 - Cash/UPI remain manual recording methods; gateway and PDF receipts are post-launch.
+
+## Production preflight
+
+Run `npm run check:production` with deployment variables injected. See
+[DEPLOYMENT-CHECKLIST.md](./DEPLOYMENT-CHECKLIST.md) for the required live acceptance
+checks. This command validates configuration only and never prints credentials.
+Google sign-in requires a verified email and matching Google subject; an existing
+Google-linked email cannot be relinked to a different subject.
